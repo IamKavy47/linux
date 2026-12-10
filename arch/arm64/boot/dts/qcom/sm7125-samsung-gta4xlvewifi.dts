@@ -638,7 +638,8 @@
 
 	dai@127 {
 		reg = <QUINARY_MI2S_RX>;
-		qcom,sd-lines = <0>;
+		/* stock: msm-mi2s-rx-lines = 0x2 -> SD1 (gpio9) drives the TAS2562 pair */
+		qcom,sd-lines = <1>;
 	};
 };
 
@@ -1027,13 +1028,12 @@
 	status = "okay";
 
 	bluetooth: bluetooth {
-		compatible = "qcom,wcn3991-bt";
+		compatible = "qcom,wcn3990-bt";
 
 		vddio-supply = <&vreg_l10a_1p8>;
 		vddxo-supply = <&vreg_l1c_1p8>;
 		vddrf-supply = <&vreg_l2c_1p3>;
 		vddch0-supply = <&vreg_l10c_3p3>;
-		swctrl-gpios = <&tlmm 73 GPIO_ACTIVE_HIGH>;
 
 		max-speed = <3200000>;
 	};
